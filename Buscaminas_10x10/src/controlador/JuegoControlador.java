@@ -61,10 +61,10 @@ public class JuegoControlador {
                 gestor.guardar(tablero);
                 vista.mostrarMensaje("Partida guardada.");
             } else if (comando.startsWith("F ")) {
-                int[] pos = convertir(comando.substring(2).trim());
+                int[] pos = ConversorCoordenada.convertir(comando.substring(2).trim());
                 tablero.alternarMarca(pos[0], pos[1]);
             } else {
-                int[] pos = convertir(comando);
+                int[] pos = ConversorCoordenada.convertir(comando);
                 tablero.descubrir(pos[0], pos[1]);
             }
         } catch (CoordenadaInvalidaException | CasillaYaDescubiertaException e) {
@@ -72,20 +72,5 @@ public class JuegoControlador {
         } catch (Exception e) {
             vista.mostrarMensaje("Error inesperado: " + e.getMessage());
         }
-    }
-
-    // Convierte "A5" en {fila, columna} = {0, 4}
-    private int[] convertir(String texto) throws CoordenadaInvalidaException {
-        if (texto.length() < 2 || texto.length() > 3) {
-            throw new CoordenadaInvalidaException("Formato inválido. Usa letra + número, ej. A5.");
-        }
-        int fila = texto.charAt(0) - 'A';
-        int columna;
-        try {
-            columna = Integer.parseInt(texto.substring(1)) - 1;
-        } catch (NumberFormatException e) {
-            throw new CoordenadaInvalidaException("Formato inválido. Usa letra + número, ej. A5.");
-        }
-        return new int[] {fila, columna};
     }
 }
