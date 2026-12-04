@@ -1,0 +1,4 @@
+bin/
+*.class
+partida.dat
+.metadata/
